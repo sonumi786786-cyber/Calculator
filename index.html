@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="bg-shapes">
+    <div class="shape s1"></div>
+    <div class="shape s2"></div>
+    <div class="shape s3"></div>
+    <div class="shape s4"></div>
+  </div>
+
+  <div class="wrapper">
+    <div class="title">
+      <span class="title-icon"></span>
+      <p>Smart Calculator</p>
+    </div>
+
+    <div class="calculator">
+      <div class="display">
+        <div class="expr" id="expr">&nbsp;</div>
+        <div class="result" id="display">0</div>
+      </div>
+      <div class="hint">⌨️ Keyboard supported</div>
+      <div class="buttons">
+        <button class="btn-ac" onclick="calc('AC')">AC</button>
+        <button class="btn-op" onclick="calc('%')">%</button>
+        <button class="btn-op" onclick="calc('/')">÷</button>
+
+        <button onclick="calc('7')">7</button>
+        <button onclick="calc('8')">8</button>
+        <button onclick="calc('9')">9</button>
+        <button class="btn-op" onclick="calc('*')">×</button>
+
+        <button onclick="calc('4')">4</button>
+        <button onclick="calc('5')">5</button>
+        <button onclick="calc('6')">6</button>
+        <button class="btn-op" onclick="calc('-')">−</button>
+
+        <button onclick="calc('1')">1</button>
+        <button onclick="calc('2')">2</button>
+        <button onclick="calc('3')">3</button>
+        <button class="btn-op" onclick="calc('+')">+</button>
+
+        <button class="btn-zero" onclick="calc('0')">0</button>
+        <button onclick="calc('.')">.</button>
+        <button class="btn-eq" onclick="calc('=')">=</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

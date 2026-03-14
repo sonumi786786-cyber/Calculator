@@ -1,0 +1,230 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+}
+
+/* Background floating shapes */
+.bg-shapes { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.15;
+  animation: float 8s ease-in-out infinite;
+}
+
+.s1 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, #ff6fd8, #3813c2);
+  top: -100px; left: -100px;
+  animation-delay: 0s;
+}
+
+.s2 {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, #43e97b, #38f9d7);
+  bottom: -80px; right: -80px;
+  animation-delay: 2s;
+}
+
+.s3 {
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, #f7971e, #ffd200);
+  top: 50%; left: 10%;
+  animation-delay: 4s;
+}
+
+.s4 {
+  width: 250px; height: 250px;
+  background: radial-gradient(circle, #ee0979, #ff6a00);
+  top: 10%; right: 10%;
+  animation-delay: 1s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-30px) scale(1.05); }
+}
+
+/* Wrapper */
+.wrapper {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Title */
+.title {
+  text-align: center;
+  color: #fff;
+}
+
+.title-icon {
+  font-size: 40px;
+  display: block;
+  margin-bottom: 6px;
+  filter: drop-shadow(0 0 10px rgba(255,255,255,0.5));
+}
+
+.title h1 {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-shadow: 0 0 20px rgba(255,255,255,0.3);
+}
+
+.title h1 span {
+  background: linear-gradient(90deg, #f7971e, #ffd200, #43e97b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.title p {
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* Calculator */
+.calculator {
+  width: 340px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow:
+    0 25px 60px rgba(0,0,0,0.4),
+    inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+/* Display */
+.display {
+  padding: 1.5rem 1.5rem 1rem;
+  text-align: right;
+  background: rgba(0,0,0,0.2);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.display .expr {
+  font-size: 13px;
+  color: rgba(255,255,255,0.4);
+  min-height: 20px;
+  margin-bottom: 6px;
+  font-family: monospace;
+}
+
+.display .result {
+  font-size: 40px;
+  font-weight: 600;
+  color: #fff;
+  font-family: monospace;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: 0 0 20px rgba(255,255,255,0.3);
+}
+
+/* Hint */
+.hint {
+  padding: 6px;
+  text-align: center;
+  font-size: 11px;
+  color: rgba(255,255,255,0.3);
+  background: rgba(0,0,0,0.1);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+/* Buttons grid */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: rgba(255,255,255,0.05);
+  padding: 12px;
+  gap: 10px;
+}
+
+button {
+  padding: 18px;
+  font-size: 18px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  transition: all 0.15s ease;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+button:hover {
+  background: rgba(255,255,255,0.18);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+button:active {
+  transform: scale(0.95) translateY(0);
+}
+
+/* Operator buttons */
+.btn-op {
+  background: linear-gradient(135deg, rgba(67,233,123,0.2), rgba(56,249,215,0.2));
+  color: #43e97b;
+  border-color: rgba(67,233,123,0.3);
+}
+
+.btn-op:hover {
+  background: linear-gradient(135deg, rgba(67,233,123,0.35), rgba(56,249,215,0.35));
+}
+
+/* AC button */
+.btn-ac {
+  grid-column: span 2;
+  background: linear-gradient(135deg, rgba(238,9,121,0.25), rgba(255,106,0,0.25));
+  color: #ff6fd8;
+  border-color: rgba(238,9,121,0.3);
+  font-size: 15px;
+}
+
+.btn-ac:hover {
+  background: linear-gradient(135deg, rgba(238,9,121,0.4), rgba(255,106,0,0.4));
+}
+
+/* Zero button */
+.btn-zero {
+  grid-column: span 2;
+  text-align: left;
+  padding-left: 26px;
+}
+
+/* Equals button */
+.btn-eq {
+  background: linear-gradient(135deg, #f7971e, #ffd200);
+  color: #1a1a2e;
+  font-weight: 700;
+  border: none;
+  box-shadow: 0 4px 20px rgba(247,151,30,0.4);
+}
+
+.btn-eq:hover {
+  background: linear-gradient(135deg, #ffd200, #f7971e);
+  box-shadow: 0 8px 25px rgba(247,151,30,0.6);
+  transform: translateY(-3px);
+}
